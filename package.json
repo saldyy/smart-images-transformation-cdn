@@ -1,0 +1,19 @@
+{
+  "name": "smart-images-transformer-cdn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "lambdas/*"
+  ],
+  "scripts": {
+    "sync-shared": "node scripts/sync-shared.mjs",
+    "test": "npm run sync-shared && node --test lambdas/shared/*.test.mjs lambdas/viewer-request/src/*.test.mjs lambdas/origin-failover/src/*.test.mjs",
+    "build:viewer-request": "bash scripts/build-viewer-request.sh",
+    "build:origin-failover": "bash scripts/build-origin-failover.sh",
+    "build": "bash scripts/build-all.sh"
+  }
+}
